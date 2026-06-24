@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.scroll-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  height: 100vh;
+  width: 100vw;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.tutorial-slide {
+  background-color: #f7f9fa;
+  color: #334155;
+  text-align: center;
+}
+
+.tutorial-content h1 {
+  font-size: 2.3rem;
+  font-weight: 400;
+  margin-bottom: 25px;
+  padding: 0 20px;
+}
+
+.permission-btn {
+  background: #ffb7b2;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(255, 183, 178, 0.4);
+  transition: transform 0.2s;
+}
+
+.permission-btn:active {
+  transform: scale(0.95);
+}
+
+.fade-in-text {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  color: #475569;
+  animation: fadeIn 0.5s ease-in;
+  padding: 0 20px;
+}
+
+.scroll-arrow {
+  font-size: 2.5rem;
+  margin-top: 30px;
+  animation: bounce 2s infinite;
+}
+
+.final-slide {
+  background-color: #FCE4EC;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-7px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.9; }
+}
+
+.flip-container {
+  perspective: 1000px;
+  width: 330px;
+  height: 440px;
+}
+
+.polaroid-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.polaroid-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.polaroid-front, .polaroid-back {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  border: 1px solid rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+
+/* FRONTE */
+.polaroid-front {
+  padding: 20px 20px 45px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.polaroid-top-text {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.polaroid-image-container {
+  width: 100%;
+  height: 300px;
+  background: #1e1e1e;
+  position: relative;
+  overflow: hidden;
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 2s ease, opacity 1.2s ease;
+}
+
+.polaroid-img.hidden {
+  opacity: 0.1;
+  filter: blur(25px) grayscale(100%) brightness(0.3);
+}
+
+.polaroid-img.revealed {
+  opacity: 1;
+  filter: blur(0) grayscale(0%) brightness(1);
+}
+
+.polaroid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+.polaroid-bottom-text-placeholder {
+  height: 35px;
+}
+
+/* RETRO */
+.polaroid-back {
+  transform: rotateY(180deg);
+  padding: 30px 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fffbf4;
+  background-image: radial-gradient(#f1eedb 10%, transparent 11%);
+  background-size: 10px 10px;
+}
+
+.letter-content {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: #2c3e50;
+  text-align: center;
+  overflow-y: auto;
+  max-height: 100%;
+  padding-right: 5px;
+}
+
+.final-slide .letter-content {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #e91e63;
+}
+
+/* Effetto glow sul contenitore immagine durante lo shake */
+.shake-glow {
+  transition: box-shadow 0.1s ease;
+  box-shadow: 0 0 0 3px rgba(255, 183, 178, 0.6), 
+              0 0 20px rgba(255, 183, 178, 0.3);
+}
+
+@keyframes ig-shake {
+  0%   { transform: rotate(0deg) translateX(0px); }
+  10%  { transform: rotate(-3deg) translateX(-8px); }
+  20%  { transform: rotate(3deg) translateX(8px); }
+  30%  { transform: rotate(-3deg) translateX(-8px); }
+  40%  { transform: rotate(3deg) translateX(8px); }
+  50%  { transform: rotate(-2deg) translateX(-5px); }
+  60%  { transform: rotate(2deg) translateX(5px); }
+  70%  { transform: rotate(-1deg) translateX(-3px); }
+  80%  { transform: rotate(1deg) translateX(3px); }
+  90%  { transform: rotate(0deg) translateX(-1px); }
+  100% { transform: rotate(0deg) translateX(0px); }
+}
+
+.polaroid-shaking {
+  animation: ig-shake 0.6s ease-in-out;
+}
